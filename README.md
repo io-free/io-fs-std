@@ -2,7 +2,7 @@
 
 Blocking std host of the io-fs requests
 
-The fs module of an [io-free](https://github.com/pimalaya/io-free) application's catalogue, answering the [io-fs](https://github.com/pimalaya/io-fs) requests with `std::fs`: files, directories and paths, one path per request, and the files an application holds open for a lock. An application names it in its `app!` and runs every protocol's coroutines on the `App` it gets; a host of another runtime runs it on its blocking pool.
+The fs module of an [io-free](https://github.com/io-free/io-free) application's catalogue, answering the [io-fs](https://github.com/io-free/io-fs) requests with `std::fs`: files, directories and paths, one path per request, and the files an application holds open for a lock. An application names it in its `app!` and runs every protocol's coroutines on the `App` it gets; a host of another runtime runs it on its blocking pool.
 
 ```rust
 use std::{env, process};

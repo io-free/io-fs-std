@@ -10,7 +10,7 @@ categories = ["filesystem"]
 keywords = ["pimalaya", "io-free", "filesystem", "host", "std"]
 homepage = "https://pimalaya.org"
 documentation = "https://docs.rs/io-fs-std/latest/io_fs_std"
-repository = "https://github.com/pimalaya/io-fs-std"
+repository = "https://github.com/io-free/io-fs-std"
 
 [package.metadata.docs.rs]
 all-features = true
@@ -28,5 +28,5 @@ log = { version = "0.4", default-features = false }
 same-file = "1"
 
 [patch.crates-io]
-io-free = { git = "https://github.com/pimalaya/io-free", branch = "master" }
-io-fs = { git = "https://github.com/pimalaya/io-fs", branch = "master" }
+io-free = { git = "https://github.com/io-free/io-free", branch = "master" }
+io-fs = { git = "https://github.com/io-free/io-fs", branch = "master" }
