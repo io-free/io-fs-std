@@ -499,9 +499,14 @@ impl<V: FsIo> Serve<Fs, V> for FsHostStd {
                 let file = fs_path_to_std(&path)
                     .and_then(|path| self.open(path, OpenOptions::new().read(true)));
                 let reply = file.and_then(|file| {
+                    let held = matches!(file, FsFile::Held(_));
                     let mut file = file.get();
                     let mut bytes = Vec::new();
-                    file.seek(SeekFrom::Start(0)).map_err(fs_error)?;
+
+                    if held {
+                        file.seek(SeekFrom::Start(0)).map_err(fs_error)?;
+                    }
+
                     file.read_to_end(&mut bytes).map_err(fs_error)?;
                     Ok(bytes)
                 });

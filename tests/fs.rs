@@ -861,3 +861,18 @@ fn a_path_not_utf8_reaches_its_file_exactly() {
     let err = host.file_read(&lossy).unwrap_err();
     assert!(matches!(err, FsError::NotFound), "{err:?}");
 }
+
+/// A pipe, which has no start to seek to, is read to its end: the shell's
+/// `<(...)` and `/dev/stdin` hand a configuration this way.
+#[cfg(unix)]
+#[test]
+fn a_pipe_is_read_to_its_end() {
+    use std::{io::Write, os::fd::AsRawFd};
+
+    let (reader, mut writer) = io::pipe().unwrap();
+    writer.write_all(b"x = 1\n").unwrap();
+    drop(writer);
+
+    let path = format!("/dev/fd/{}", reader.as_raw_fd());
+    assert_eq!(Host::new().file_read(&path).unwrap(), b"x = 1\n");
+}
